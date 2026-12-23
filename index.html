@@ -336,6 +336,11 @@
     .footer-col ul li a:hover { color: #ccc; }
     .footer-bottom { border-top: 1px solid #222; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; }
     .footer-rojo { color: var(--rojo); }
+    .footer-visitas { color: #5f5f5f; display: inline-flex; align-items: baseline; gap: 6px; }
+    /* Un selector de clase le gana al [hidden] del navegador: sin esta regla,
+       si el servicio no contesta queda la palabra "Visitas:" sola en el pie. */
+    .footer-visitas[hidden] { display: none; }
+    .footer-visitas b { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #a8a8a8; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 
     /* WA FLOTANTE */
     .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 200; background: #25D366; color: #fff; border-radius: 50px; display: flex; align-items: center; gap: 8px; padding: 14px 22px; font-weight: 700; font-size: 0.9rem; text-decoration: none; box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: transform 0.2s; }
@@ -1194,6 +1199,9 @@
   <div class="footer-bottom">
     <span>© 2025 Extintores Multifuego SRL. Todos los derechos reservados.</span>
     <span class="footer-rojo">Durazno 3278 esq. 19 de Abril, Young, Río Negro</span>
+    <!-- El contador arranca oculto y solo aparece si el servicio contesta un numero.
+         Asi nunca se ve un "0", ni un guion, ni un hueco raro en el pie. -->
+    <span class="footer-visitas" id="footer-visitas" hidden>Visitas: <b id="contador-visitas"></b></span>
   </div>
 </footer>
 
@@ -1252,6 +1260,37 @@
   });
 })();
 
+/* Contador de visitas del pie.
+   GitHub Pages es hosting estatico: no hay servidor ni base de datos propios donde
+   guardar el numero, asi que lo lleva un servicio externo gratuito (Abacus).
+   Cuenta una visita por sesion, no por recarga: quien aprieta F5 diez veces suma una.
+   Si el servicio tarda o no contesta, la linea simplemente no aparece. */
+(function () {
+  var caja = document.getElementById('footer-visitas');
+  var num  = document.getElementById('contador-visitas');
+  if (!caja || !num || typeof fetch !== 'function') return;
+
+  var API = 'https://abacus.jasoncameron.dev';
+  var CLAVE = '/multifuego-com/visitas';
+  var yaContada = false;
+  try { yaContada = !!sessionStorage.getItem('mf-visita'); } catch (e) {}
+
+  var corte = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var reloj = setTimeout(function () { if (corte) corte.abort(); }, 5000);
+
+  fetch(API + (yaContada ? '/get' : '/hit') + CLAVE, corte ? { signal: corte.signal } : undefined)
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(r.status)); })
+    .then(function (d) {
+      if (typeof d.value !== 'number') return;
+      try { sessionStorage.setItem('mf-visita', '1'); } catch (e) {}
+      num.textContent = d.value.toLocaleString('es-UY');
+      caja.hidden = false;
+    })
+    .catch(function () { /* en silencio: mejor sin contador que con un numero roto */ })
+    .then(function () { clearTimeout(reloj); });
+})();
+
+/* ===================== NAVIDAD 2026 — BLOQUE TEMPORAL =====================
 /* ===================== NAVIDAD 2026 — BLOQUE TEMPORAL =====================
    Red de seguridad: si nadie llega a borrar el codigo, la decoracion y el
    saludo se apagan solos a partir del 17 de enero de 2027. Depende del reloj
