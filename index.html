@@ -579,10 +579,111 @@
       .nv-guirnalda i, .nv-bola, .nv-renos span { animation: none !important; }
       .nv-renos, .nv-copos { display: none !important; }
     }
+    /* --- pantalla de bienvenida: lo primero que ve quien entra --- */
+    /* Arranca oculta y solo la muestra el JS. Asi, si el visitante tiene
+       JavaScript apagado, entra derecho al sitio en vez de quedar trancado. */
+    .nv-splash { display: none; position: fixed; inset: 0; z-index: 500;
+      background: radial-gradient(circle at 50% 34%, #E03030 0%, #D62828 48%, #7D0A0A 100%);
+      align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; transition: opacity .32s ease; }
+    .nv-splash.nv-abierta { display: flex; }
+    .nv-splash.nv-visible { opacity: 1; }
+    .nv-splash::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(45deg, transparent, transparent 38px, rgba(255,255,255,.04) 38px, rgba(255,255,255,.04) 56px); }
+    .nv-splash-caja { position: relative; width: 100%; max-width: 620px; text-align: center;
+      padding: clamp(26px, 5vw, 44px) clamp(20px, 4vw, 40px);
+      border: 1.6px solid rgba(240,200,113,.55); border-radius: 14px;
+      transform: translateY(14px); transition: transform .38s cubic-bezier(.2,.8,.3,1); }
+    .nv-splash.nv-visible .nv-splash-caja { transform: translateY(0); }
+    .nv-splash-anillo { width: clamp(62px, 13vw, 84px); height: clamp(62px, 13vw, 84px);
+      margin: 0 auto clamp(14px, 2.5vw, 22px); border: 2px solid rgba(240,200,113,.8);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .nv-splash-anillo svg { width: 52%; height: 52%; display: block; }
+    .nv-splash-ojo { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #F0C871;
+      font-size: clamp(.62rem, 2.4vw, .78rem); letter-spacing: .26em; text-transform: uppercase; margin: 0 0 clamp(8px, 1.6vw, 14px); }
+    .nv-splash h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; color: #fff;
+      font-size: clamp(2rem, 9vw, 3.6rem); line-height: 1.04; margin: 0; letter-spacing: -.01em; }
+    .nv-splash-sub { font-family: 'Montserrat', sans-serif; font-weight: 800; color: #F0C871;
+      font-size: clamp(.95rem, 4.2vw, 1.5rem); letter-spacing: .14em; text-transform: uppercase;
+      margin: clamp(10px, 2vw, 16px) 0 0; }
+    .nv-splash-raya { display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: clamp(16px, 3vw, 24px) 0; }
+    .nv-splash-raya span { display: block; width: clamp(48px, 14vw, 96px); height: 2px; background: rgba(240,200,113,.75); }
+    .nv-splash-raya i { display: block; width: 10px; height: 10px; background: #F0C871; transform: rotate(45deg); }
+    .nv-splash-txt { color: rgba(255,255,255,.9); font-size: clamp(.86rem, 3.4vw, 1.02rem);
+      line-height: 1.7; margin: 0 auto clamp(22px, 4vw, 32px); max-width: 44ch; }
+    .nv-splash-btn { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(.9rem, 3.6vw, 1rem);
+      background: #fff; color: #B81E1E; border: 0; border-radius: 50px; cursor: pointer;
+      padding: 15px 34px; letter-spacing: .02em; box-shadow: 0 10px 26px rgba(0,0,0,.3);
+      transition: transform .18s ease, box-shadow .18s ease; }
+    .nv-splash-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,.38); }
+    .nv-splash-btn:focus-visible { outline: 3px solid #F0C871; outline-offset: 3px; }
+    .nv-splash-pie { color: rgba(255,255,255,.55); font-size: .72rem; margin: 16px 0 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .nv-splash, .nv-splash-caja { transition: none !important; }
+      .nv-splash-caja { transform: none !important; }
+    }
+
     /* ===================== FIN DEL BLOQUE NAVIDAD ===================== */
   </style>
 </head>
 <body>
+
+<!-- =====================================================================
+     NAVIDAD 2026 — PANTALLA DE BIENVENIDA. BLOQUE TEMPORAL.
+     Se retira el 16/01/2027 borrando este bloque entero (div + script).
+     El script va aca y no al final del archivo a proposito: corre apenas
+     se parsea el div, antes de que se pinte el resto de la pagina, para
+     que no haya un parpadeo ni de la portada ni de esta pantalla.
+     Se muestra una sola vez por visita (sessionStorage).
+     ===================================================================== -->
+<div class="nv-splash" id="nv-splash" role="dialog" aria-modal="true" aria-labelledby="nv-splash-tit">
+  <div class="nv-splash-caja">
+    <div class="nv-splash-anillo">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 8 C26 14 20 18 20 26 C20 32 24 36 28 37 C26 34 26 30 29 28 C29 32 31 35 30 39 C33 37 36 33 36 28 C36 24 34 20 30 16 C32 20 32 24 30 27 C28 22 30 14 30 8Z" fill="#F0C871"/>
+      </svg>
+    </div>
+    <p class="nv-splash-ojo">Extintores Multifuego</p>
+    <h2 id="nv-splash-tit">¡Feliz Navidad!</h2>
+    <p class="nv-splash-sub">y un próspero 2027</p>
+    <div class="nv-splash-raya" aria-hidden="true"><span></span><i></i><span></span></div>
+    <p class="nv-splash-txt">Gracias por confiarnos durante todo el año la seguridad de sus hogares, sus comercios y su gente. Que el 2027 traiga salud, trabajo y tranquilidad.</p>
+    <button type="button" class="nv-splash-btn" id="nv-splash-entrar">Entrar a la web →</button>
+    <p class="nv-splash-pie">Durazno 3278 esq. 19 de Abril · Young, Río Negro</p>
+  </div>
+</div>
+<script>
+(function () {
+  var s = document.getElementById('nv-splash');
+  if (!s) return;
+  if (new Date() >= new Date(2027, 0, 17)) { s.remove(); return; }   // vencida
+  try { if (sessionStorage.getItem('nv-visto')) { s.remove(); return; } } catch (e) {}
+
+  var btn = document.getElementById('nv-splash-entrar');
+  var scrollAntes = document.body.style.overflow;
+  s.classList.add('nv-abierta');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function () {
+    s.classList.add('nv-visible');
+    try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
+  });
+
+  function cerrar() {
+    document.removeEventListener('keydown', tecla);
+    s.classList.remove('nv-visible');
+    document.body.style.overflow = scrollAntes;
+    try { sessionStorage.setItem('nv-visto', '1'); } catch (e) {}
+    setTimeout(function () { s.remove(); }, 340);
+  }
+  function tecla(e) { if (e.key === 'Escape' || e.key === 'Esc') cerrar(); }
+
+  btn.addEventListener('click', cerrar);
+  s.addEventListener('click', function (e) { if (e.target === s) cerrar(); });  // tocar afuera tambien entra
+  document.addEventListener('keydown', tecla);
+})();
+</script>
+
 
 <div class="topbar">
   <span>📍 Durazno 3278 esq. 19 de Abril, Young, Río Negro &nbsp;|&nbsp; Lun–Vie 8:00–12:00 / 14:00–18:00 &nbsp;|&nbsp; Sáb 8:00–12:00</span>
