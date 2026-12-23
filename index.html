@@ -460,6 +460,126 @@
       .cta-franja { flex-direction: column; }
       .limpieza-acceso-left { flex-direction: column; text-align: center; }
     }
+    /* =====================================================================
+       NAVIDAD 2026 — CAPA TEMPORAL. VENCE EL 16 DE ENERO DE 2027.
+       Todo lo navideno lleva el prefijo .nv- o la clase .navidad.
+       PARA RETIRARLO A MANO hay que borrar cuatro cosas:
+         1. este bloque CSS entero
+         2. el <div class="nv-guirnalda"> que esta dentro del <nav>
+         3. el <div id="nv-deco"> y la <section class="navidad">
+         4. el bloque JS marcado NAVIDAD al final del archivo
+       Igual se apaga sola despues del 16/01/2027 (lo hace ese bloque JS),
+       asi que si nos olvidamos no queda un arbolito en marzo.
+       ===================================================================== */
+
+    /* --- guirnalda de luces en el tope de la pagina (se va con el scroll:
+           colgada del nav fijo le tapaba los titulos a cada seccion) --- */
+    .nv-guirnalda { position: absolute; left: 0; right: 0; top: 0; height: 20px;
+      display: flex; justify-content: space-between; padding: 0 10px; pointer-events: none; }
+    .nv-guirnalda::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #2b2b2b; }
+    .nv-guirnalda i { flex: 0 0 8px; width: 8px; height: 12px; margin-top: 3px;
+      border-radius: 50% 50% 55% 55% / 35% 35% 65% 65%; animation: nv-luz 2.4s ease-in-out infinite; }
+    .nv-guirnalda i:nth-child(4n+1) { background: #D62828; box-shadow: 0 0 8px 2px rgba(214,40,40,.75); animation-delay: 0s; }
+    .nv-guirnalda i:nth-child(4n+2) { background: #F0C871; box-shadow: 0 0 8px 2px rgba(240,200,113,.75); animation-delay: .6s; }
+    .nv-guirnalda i:nth-child(4n+3) { background: #2e7d32; box-shadow: 0 0 8px 2px rgba(46,125,50,.7); animation-delay: 1.2s; }
+    .nv-guirnalda i:nth-child(4n)   { background: #fff;    box-shadow: 0 0 8px 2px rgba(255,255,255,.7); animation-delay: 1.8s; }
+    @keyframes nv-luz { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
+
+    /* --- chirimbolos colgando debajo del nav (se van con el scroll) --- */
+    .nv-colgantes { position: relative; height: 0; z-index: 60; pointer-events: none; }
+    .nv-bola { position: absolute; top: 0; width: 2px; background: rgba(255,255,255,.30);
+      transform-origin: top center; animation: nv-pendulo 4.6s ease-in-out infinite; }
+    .nv-bola::before { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+      width: 10px; height: 8px; border-radius: 2px 2px 1px 1px; background: #C9942F; }
+    .nv-bola::after { content: ""; position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%);
+      width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 5px 12px rgba(0,0,0,.3); }
+    .nv-b1 { left: 7%;  height: 30px; animation-delay: 0s; }
+    .nv-b2 { left: 23%; height: 52px; animation-delay: .9s; }
+    .nv-b3 { left: 49%; height: 24px; animation-delay: 1.8s; }
+    .nv-b4 { left: 72%; height: 46px; animation-delay: .4s; }
+    .nv-b5 { left: 91%; height: 34px; animation-delay: 1.3s; }
+    .nv-b1::after { background: radial-gradient(circle at 32% 28%, #FF6B6B, #D62828 58%, #8B0000); }
+    .nv-b2::after { background: radial-gradient(circle at 32% 28%, #FFE6AE, #F0C871 58%, #B5821F); }
+    .nv-b3::after { background: radial-gradient(circle at 32% 28%, #7FC784, #2e7d32 58%, #16461A); }
+    .nv-b4::after { background: radial-gradient(circle at 32% 28%, #FFFFFF, #E2E2E2 58%, #A9A9A9); }
+    .nv-b5::after { background: radial-gradient(circle at 32% 28%, #FF6B6B, #D62828 58%, #8B0000); }
+    @keyframes nv-pendulo { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+    /* --- los renos cruzan la pantalla cada 26 segundos --- */
+    .nv-renos { position: fixed; left: 0; top: 16vh; z-index: 150; pointer-events: none;
+      display: flex; gap: 6px; align-items: flex-end; white-space: nowrap; font-size: 30px; line-height: 1;
+      /* sin esto Windows cae en Segoe UI Symbol y los renos salen en linea monocroma */
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", sans-serif;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.28)); will-change: transform;
+      animation: nv-cruza 26s linear infinite; }
+    .nv-renos span { animation: nv-salto .7s ease-in-out infinite; }
+    .nv-renos span:nth-child(2) { animation-delay: .12s; }
+    .nv-renos span:nth-child(3) { animation-delay: .24s; }
+    .nv-renos span:nth-child(4) { animation-delay: .36s; font-size: 34px; }
+    /* cruzan de derecha a izquierda: el emoji del reno mira hacia la izquierda,
+       asi caminan hacia donde avanzan y el trineo les queda atras */
+    @keyframes nv-cruza { 0% { transform: translateX(132vw); } 55%, 100% { transform: translateX(-34vw); } }
+    @keyframes nv-salto { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    /* --- copos cayendo --- */
+    .nv-copos { position: fixed; inset: 0; z-index: 140; pointer-events: none; overflow: hidden; }
+    /* dorado y no blanco: el sitio tiene muchas secciones blancas y un copo blanco ahi no se ve */
+    .nv-copos span { position: absolute; top: 0; color: #EFC46A; opacity: 0; font-size: 14px;
+      text-shadow: 0 0 8px rgba(240,200,113,.55), 0 1px 2px rgba(0,0,0,.18);
+      animation: nv-cae linear infinite; will-change: transform; }
+    @keyframes nv-cae {
+      0%   { transform: translateY(-12vh) translateX(0) rotate(0deg); opacity: 0; }
+      12%  { opacity: .85; } 88% { opacity: .85; }
+      100% { transform: translateY(112vh) translateX(44px) rotate(280deg); opacity: 0; } }
+    .nv-copos span:nth-child(1)  { left: 4%;  font-size: 16px; animation-duration: 13s; animation-delay: 0s; }
+    .nv-copos span:nth-child(2)  { left: 13%; font-size: 11px; animation-duration: 18s; animation-delay: 3s; }
+    .nv-copos span:nth-child(3)  { left: 21%; font-size: 14px; animation-duration: 15s; animation-delay: 7s; }
+    .nv-copos span:nth-child(4)  { left: 30%; font-size: 10px; animation-duration: 20s; animation-delay: 1s; }
+    .nv-copos span:nth-child(5)  { left: 39%; font-size: 17px; animation-duration: 12s; animation-delay: 9s; }
+    .nv-copos span:nth-child(6)  { left: 47%; font-size: 12px; animation-duration: 17s; animation-delay: 5s; }
+    .nv-copos span:nth-child(7)  { left: 56%; font-size: 15px; animation-duration: 14s; animation-delay: 11s; }
+    .nv-copos span:nth-child(8)  { left: 64%; font-size: 10px; animation-duration: 19s; animation-delay: 2s; }
+    .nv-copos span:nth-child(9)  { left: 73%; font-size: 16px; animation-duration: 13s; animation-delay: 8s; }
+    .nv-copos span:nth-child(10) { left: 81%; font-size: 12px; animation-duration: 16s; animation-delay: 4s; }
+    .nv-copos span:nth-child(11) { left: 89%; font-size: 14px; animation-duration: 21s; animation-delay: 10s; }
+    .nv-copos span:nth-child(12) { left: 96%; font-size: 11px; animation-duration: 15s; animation-delay: 6s; }
+
+    /* --- seccion del saludo --- */
+    .navidad { background: linear-gradient(160deg, #8B0000, #D62828 55%, #7D0A0A); color: #fff;
+      position: relative; overflow: hidden; border-top: 3px solid #F0C871; }
+    .navidad::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(45deg, transparent, transparent 38px, rgba(255,255,255,.035) 38px, rgba(255,255,255,.035) 56px); }
+    .navidad-wrap { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px;
+      align-items: center; max-width: 1180px; margin: 0 auto; }
+    .navidad .sec-eyebrow { color: #F0C871; }
+    .navidad .sec-eyebrow::before { background: #F0C871; }
+    .navidad h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 18px; color: #fff; }
+    .navidad p { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,.92); margin-bottom: 14px; }
+    .navidad .nv-firma { font-family: 'Montserrat', sans-serif; font-weight: 800; color: #F0C871;
+      letter-spacing: .02em; margin-top: 24px; margin-bottom: 0; }
+    .navidad-img img { width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto;
+      border-radius: 10px; box-shadow: 0 16px 44px rgba(0,0,0,.45); }
+
+    @media (max-width: 860px) {
+      .navidad-wrap { grid-template-columns: 1fr; gap: 30px; }
+      .navidad-img { order: -1; }
+    }
+    /* con el menu del celular abierto no pasa nada por delante */
+    nav:has(.nav-links.abierto) ~ #nv-deco { display: none; }
+    @media (max-width: 900px) { nav { z-index: 160; } }
+
+    @media (max-width: 700px) {
+      .nv-b2, .nv-b4 { display: none; }
+      .nv-renos { font-size: 24px; top: 13vh; }
+      .nv-renos span:nth-child(4) { font-size: 27px; }
+    }
+    /* quien pidio menos movimiento en su sistema no ve nada de esto animado */
+    @media (prefers-reduced-motion: reduce) {
+      .nv-guirnalda i, .nv-bola, .nv-renos span { animation: none !important; }
+      .nv-renos, .nv-copos { display: none !important; }
+    }
+    /* ===================== FIN DEL BLOQUE NAVIDAD ===================== */
   </style>
 </head>
 <body>
@@ -496,6 +616,21 @@
     <li><a href="#contacto" class="nav-cta">Cotizar ahora</a></li>
   </ul>
 </nav>
+
+<!-- =====================================================================
+     NAVIDAD 2026 — DECORACION TEMPORAL. SE RETIRA EL 16 DE ENERO DE 2027.
+     Nada de esto recibe clicks (pointer-events: none) ni pesa bytes extra:
+     es todo CSS y caracteres, sin imagenes ni librerias.
+     Para sacarlo a mano: borrar este <div id="nv-deco"> entero.
+     ===================================================================== -->
+<div id="nv-deco" aria-hidden="true">
+  <div class="nv-colgantes">
+    <div class="nv-guirnalda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="nv-bola nv-b1"></span><span class="nv-bola nv-b2"></span><span class="nv-bola nv-b3"></span><span class="nv-bola nv-b4"></span><span class="nv-bola nv-b5"></span>
+  </div>
+  <div class="nv-renos"><span>🦌</span><span>🦌</span><span>🦌</span><span>🛷</span></div>
+  <div class="nv-copos"><span>❅</span><span>❆</span><span>✦</span><span>❅</span><span>❆</span><span>❅</span><span>✦</span><span>❆</span><span>❅</span><span>❆</span><span>✦</span><span>❅</span></div>
+</div>
 
 <!-- HERO -->
 <div class="hero" id="inicio">
@@ -541,6 +676,27 @@
   <div class="trust-item"><span>📞</span> Asesoramiento gratuito</div>
 </div>
 
+
+<!-- =====================================================================
+     NAVIDAD 2026 — SALUDO DE FIN DE ANO. BLOQUE TEMPORAL.
+     Se retira el 16 de enero de 2027 borrando esta <section> entera.
+     ===================================================================== -->
+<section class="navidad">
+  <div class="navidad-wrap">
+    <div>
+      <div class="sec-eyebrow">Fiestas 2026 · 2027</div>
+      <h2>¡Felices fiestas de parte de todo el equipo!</h2>
+      <p>Llegamos al final de otro año y lo primero es decir gracias. Gracias a cada casa, cada comercio y cada industria de Young y de toda la zona que nos confió su seguridad durante 2026.</p>
+      <p>Nuestro trabajo tiene un sentido muy simple: que la gente que entra a un galpón, a un taller o a un negocio vuelva a su casa. Que ustedes nos dejen esa responsabilidad es algo que no damos por hecho.</p>
+      <p>Que estas fiestas los encuentren bien acompañados y que el 2027 traiga salud, trabajo y tranquilidad.</p>
+      <p class="nv-firma">Equipo Multifuego · Young, Río Negro</p>
+    </div>
+    <div class="navidad-img">
+      <img src="flyer-navidad.webp" width="840" height="1050" loading="lazy" decoding="async"
+           alt="¡Feliz Navidad y un próspero 2027! Saludo de Extintores Multifuego, Durazno 3278 esquina 19 de Abril, Young, Río Negro."/>
+    </div>
+  </div>
+</section>
 
 <!-- ===================================================================
      CAMPANA DE SALUD — BLOQUE TEMPORAL
@@ -989,6 +1145,21 @@
       ? 'Abrimos WhatsApp con tu consulta ya escrita. \u00bfNo se abri\u00f3? <a href="' + wa + '" target="_blank" rel="noopener">Toc\u00e1 ac\u00e1</a> o escribinos a <a href="' + mail + '">' + MAIL + '</a>.'
       : 'Tu navegador bloque\u00f3 la ventana de WhatsApp, pero tu consulta ya est\u00e1 armada: <a href="' + wa + '" target="_blank" rel="noopener">abrir WhatsApp</a> o <a href="' + mail + '">enviarla por mail</a>.';
     aviso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+
+/* ===================== NAVIDAD 2026 — BLOQUE TEMPORAL =====================
+   Red de seguridad: si nadie llega a borrar el codigo, la decoracion y el
+   saludo se apagan solos a partir del 17 de enero de 2027. Depende del reloj
+   del visitante, asi que no reemplaza al borrado real del codigo: solo evita
+   que quede un arbolito encendido en marzo.
+   Este bloque se elimina junto con el resto de lo navideno.
+   ========================================================================= */
+(function () {
+  var FIN = new Date(2027, 0, 17);          // mes 0 = enero; el 16 todavia se ve
+  if (new Date() < FIN) return;
+  ['#nv-deco', '.nv-guirnalda', '.navidad'].forEach(function (sel) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.remove(); });
   });
 })();
 </script>
