@@ -658,6 +658,9 @@
   var s = document.getElementById('nv-splash');
   if (!s) return;
   if (new Date() >= new Date(2027, 0, 17)) { s.remove(); return; }   // vencida
+  // Quien entra por un link con ancla (multifuego.com/#contacto) vino a ver algo
+  // puntual: no se le cruza la bienvenida por delante.
+  if (location.hash && location.hash.length > 1) { s.remove(); return; }
   try { if (sessionStorage.getItem('nv-visto')) { s.remove(); return; } } catch (e) {}
 
   var btn = document.getElementById('nv-splash-entrar');
